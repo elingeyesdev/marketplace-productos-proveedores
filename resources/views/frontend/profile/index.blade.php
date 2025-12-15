@@ -105,7 +105,7 @@
                                     <div class="flex-1">
                                         <h3 class="font-bold text-gray-900 mb-1">{{ $evento->name }}</h3>
                                         <p class="text-sm text-gray-600 mb-1">
-                                            {{ $evento->start_date->format('d M Y, H:i') }}
+                                            {{ $evento->start_date->translatedFormat('d M Y, H:i') }}
                                         </p>
                                         <p class="text-xs text-gray-500">
                                             📍 {{ $evento->location }}
@@ -164,7 +164,7 @@
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-600">Miembro desde:</span>
-                        <span class="font-medium text-gray-900">{{ $user->created_at->format('d/m/Y') }}</span>
+                        <span class="font-medium text-gray-900">{{ $user->created_at->translatedFormat('d/m/Y') }}</span>
                     </div>
                 </div>
             </div>

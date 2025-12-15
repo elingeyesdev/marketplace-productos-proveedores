@@ -82,7 +82,7 @@
                         <div class="flex-1">
                             <h4 class="font-bold text-gray-800 text-sm mb-1">{{ $details['name'] }}</h4>
                             <p class="text-xs text-gray-500 mb-2">
-                                ${{ number_format($details['price'], 2) }} unit.
+                                Bs {{ number_format($details['price'], 2) }} unit.
                             </p>
                             
                             <div class="flex items-center justify-between">
@@ -107,7 +107,7 @@
                         
                         <div class="text-right">
                             <p class="font-bold text-orange-600 text-sm">
-                                ${{ number_format($details['price'] * $details['quantity'], 2) }}
+                                Bs {{ number_format($details['price'] * $details['quantity'], 2) }}
                             </p>
                         </div>
                     </div>
@@ -124,7 +124,7 @@
             <div class="p-4 bg-gray-50 border-t border-gray-100">
                 <div class="flex justify-between items-center mb-4">
                     <span class="text-gray-600 font-medium">Total</span>
-                    <span class="text-xl font-bold text-gray-900">${{ number_format($total, 2) }}</span>
+                    <span class="text-xl font-bold text-gray-900">Bs {{ number_format($total, 2) }}</span>
                 </div>
                 <a href="{{ route('cart.index') }}" class="block w-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white text-center py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
                     Proceder al Pago

@@ -79,7 +79,7 @@
                                 <p class="text-xs text-orange-600 font-medium mb-1">{{ $product->category->name ?? 'Sin categoría' }}</p>
                                 <h3 class="text-lg font-bold text-gray-900 mb-1">{{ $product->name }}</h3>
                                 <p class="text-sm text-gray-500 mb-2">Por: {{ $product->supplier->name ?? 'Proveedor desconocido' }}</p>
-                                <p class="text-xl font-bold text-gray-900">${{ number_format($product->price, 2) }}</p>
+                                <p class="text-xl font-bold text-gray-900">Bs {{ number_format($product->price, 2) }}</p>
                             </div>
 
                             <div class="flex flex-col gap-2">

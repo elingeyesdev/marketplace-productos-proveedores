@@ -49,11 +49,8 @@ class BuyerDashboardController extends Controller
         // Donation Goal Calculations
         $monthlyGoal = 10000; // Monthly donation goal in dollars
         
-        // Calculate total donations for current month (completed orders)
-        $currentMonthDonations = Orden::whereHas('cart', function ($query) use ($user) {
-                $query->where('user_id', $user->id);
-            })
-            ->where('estado', 'completado')
+        // Calculate total donations for current month from ALL users (global goal)
+        $currentMonthDonations = Orden::where('estado', 'completado')
             ->whereYear('created_at', now()->year)
             ->whereMonth('created_at', now()->month)
             ->sum('total_amount');

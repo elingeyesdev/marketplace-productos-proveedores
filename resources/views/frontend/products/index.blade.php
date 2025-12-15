@@ -63,7 +63,7 @@
                             <h3 class="text-lg font-bold mb-2">{{ $producto->name }}</h3>
                             <p class="text-sm text-gray-600 mb-4 line-clamp-2">{{ Str::limit($producto->description, 80) }}</p>
                             <div class="flex items-center justify-between mb-4">
-                                <span class="text-2xl font-bold text-orange-600">${{ number_format($producto->price, 2) }}</span>
+                                <span class="text-2xl font-bold text-orange-600">Bs {{ number_format($producto->price, 2) }}</span>
                                 <span class="text-sm text-gray-500">Stock: {{ $producto->stock }}</span>
                             </div>
                             <div class="flex items-center justify-center gap-2 mb-4">

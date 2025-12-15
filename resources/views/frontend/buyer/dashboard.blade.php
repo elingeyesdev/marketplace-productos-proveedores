@@ -187,15 +187,15 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                             <div class="bg-white rounded-xl p-4 shadow-sm">
                                 <div class="text-sm text-gray-500 mb-1">Recaudado</div>
-                                <div class="text-2xl font-bold text-orange-600">${{ number_format($donationGoal['current'] ?? 0, 0) }}</div>
+                                <div class="text-2xl font-bold text-orange-600">Bs {{ number_format($donationGoal['current'] ?? 0, 0) }}</div>
                             </div>
                             <div class="bg-white rounded-xl p-4 shadow-sm">
                                 <div class="text-sm text-gray-500 mb-1">Meta</div>
-                                <div class="text-2xl font-bold text-gray-900">${{ number_format($donationGoal['goal'] ?? 10000, 0) }}</div>
+                                <div class="text-2xl font-bold text-gray-900">Bs {{ number_format($donationGoal['goal'] ?? 10000, 0) }}</div>
                             </div>
                             <div class="bg-white rounded-xl p-4 shadow-sm">
                                 <div class="text-sm text-gray-500 mb-1">Restante</div>
-                                <div class="text-2xl font-bold text-red-600">${{ number_format($donationGoal['remaining'] ?? 10000, 0) }}</div>
+                                <div class="text-2xl font-bold text-red-600">Bs {{ number_format($donationGoal['remaining'] ?? 10000, 0) }}</div>
                             </div>
                         </div>
                         
@@ -221,15 +221,15 @@
                     
                     <div class="space-y-4">
                         @foreach($topFoundations as $index => $foundation)
-                            <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
+                            <div class="flex items-center gap-3 p-4 rounded-xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
                                 <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-br {{ $index == 0 ? 'from-yellow-100 to-amber-100 text-yellow-600' : ($index == 1 ? 'from-gray-100 to-slate-200 text-gray-600' : ($index == 2 ? 'from-orange-100 to-red-100 text-orange-600' : 'from-gray-50 to-gray-100 text-gray-400')) }}">
                                     <span class="font-bold text-lg">#{{ $index + 1 }}</span>
                                 </div>
-                                <div class="flex-grow">
-                                    <h3 class="font-semibold text-gray-900">{{ $foundation->name }}</h3>
+                                <div class="flex-grow min-w-0">
+                                    <h3 class="font-semibold text-gray-900 truncate">{{ $foundation->name }}</h3>
                                     <p class="text-sm text-gray-500 truncate">{{ $foundation->mission ?? 'Sin misión definida' }}</p>
                                 </div>
-                                <div class="flex-shrink-0">
+                                <div class="flex-shrink-0 ml-2">
                                     <x-frontend.vote-button :fundacion="$foundation" :voted="$foundation->isVotedByUser($user->id)" :count="$foundation->votes_count" />
                                 </div>
                             </div>
@@ -251,7 +251,7 @@
                                     <div class="flex justify-between items-start mb-2">
                                         <div>
                                             <span class="text-xs font-bold text-gray-500">#{{ $order->numero_orden }}</span>
-                                            <p class="text-sm font-semibold text-gray-900">{{ $order->created_at->format('d M, H:i') }}</p>
+                                            <p class="text-sm font-semibold text-gray-900">{{ $order->created_at->translatedFormat('d M, H:i') }}</p>
                                         </div>
                                         <span class="px-2 py-1 rounded-full text-xs font-medium 
                                             {{ $order->estado === 'completado' ? 'bg-green-100 text-green-700' : 
@@ -261,7 +261,7 @@
                                     </div>
                                     <div class="flex justify-between items-center text-sm">
                                         <span class="text-gray-600">{{ $order->items->count() }} ítems</span>
-                                        <span class="font-bold text-gray-900">${{ number_format($order->total, 2) }}</span>
+                                        <span class="font-bold text-gray-900">Bs {{ number_format($order->total, 2) }}</span>
                                     </div>
                                 </div>
                             @empty
@@ -276,7 +276,7 @@
                                         <div class="flex justify-between items-start mb-2">
                                             <div>
                                                 <span class="text-xs font-bold text-gray-500">#{{ $order->numero_orden }}</span>
-                                                <p class="text-sm font-semibold text-gray-900">{{ $order->created_at->format('d M, H:i') }}</p>
+                                                <p class="text-sm font-semibold text-gray-900">{{ $order->created_at->translatedFormat('d M, H:i') }}</p>
                                             <style>
         @keyframes marquee-vertical {
             0% { transform: translateY(0); }
@@ -298,7 +298,7 @@
                                         </div>
                                         <div class="flex justify-between items-center text-sm">
                                             <span class="text-gray-600">{{ $order->items->count() }} ítems</span>
-                                            <span class="font-bold text-gray-900">${{ number_format($order->total, 2) }}</span>
+                                            <span class="font-bold text-gray-900">Bs {{ number_format($order->total, 2) }}</span>
                                         </div>
                                     </div>
                                 @endforeach
@@ -322,13 +322,15 @@
                                     <div class="h-32 bg-gradient-to-br from-orange-100 to-amber-100 flex items-center justify-center">
                                         <span class="text-4xl">🏢</span>
                                     </div>
-                                    <div class="p-5 flex-grow flex flex-col">
-                                        <h3 class="font-bold text-gray-900 mb-2 truncate">{{ $foundation->name }}</h3>
-                                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">{{ $foundation->description ?? 'Apoya esta noble causa.' }}</p>
+                                    <div class="p-5 flex-grow flex flex-col min-h-0">
+                                        <h3 class="font-bold text-gray-900 mb-2 truncate" title="{{ $foundation->name }}">{{ $foundation->name }}</h3>
+                                        <p class="text-sm text-gray-500 mb-4 line-clamp-2 flex-grow">{{ $foundation->description ?? 'Apoya esta noble causa.' }}</p>
                                         
-                                        <div class="mt-auto flex items-center justify-between pt-4 border-t border-gray-100">
-                                            <a href="{{ route('foundations.show', $foundation) }}" class="text-sm font-medium text-orange-600 hover:text-orange-700">Ver perfil</a>
-                                            <x-frontend.vote-button :fundacion="$foundation" :voted="$foundation->isVotedByUser($user->id)" :count="$foundation->votes_count" />
+                                        <div class="mt-auto flex items-center justify-between gap-2 pt-4 border-t border-gray-100">
+                                            <a href="{{ route('foundations.show', $foundation) }}" class="text-sm font-medium text-orange-600 hover:text-orange-700 truncate flex-shrink min-w-0">Ver perfil</a>
+                                            <div class="flex-shrink-0">
+                                                <x-frontend.vote-button :fundacion="$foundation" :voted="$foundation->isVotedByUser($user->id)" :count="$foundation->votes_count" />
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

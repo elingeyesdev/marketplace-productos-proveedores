@@ -1,57 +1,114 @@
-## Admin LTA - Configuración Rápida
+# Alas Chiquitanas - Plataforma de Conexión Solidaria
 
-Proyecto Laravel enfocado en la administración de licencias de tránsito (LTA) con panel dedicado y dominio LTA modular.
+## 📋 Descripción General
+**Alas Chiquitanas** es una plataforma web integral desarrollada en **Laravel** diseñada para conectar fundaciones, proveedores de productos y compradores solidarios. El objetivo principal es facilitar el apoyo a causas benéficas mediante la compra de productos, donaciones y la organización de eventos, creando un ecosistema transparente y eficiente para la ayuda social.
 
-### Requisitos
-- PHP 8.2+ con extensión `pdo_pgsql`
-- Composer y Node.js (v18+ recomendado)
-- PostgreSQL 13+
+## 🚀 Características Principales
 
-### Instalación básica
-1. `composer install`
-2. `npm install`
-3. Copia `.env.example` a `.env` y genera la APP key:
+### 👥 Roles y Usuarios
+*   **Compradores:** Pueden explorar productos, apoyar fundaciones mediante compras, votar por sus favoritas y registrarse en eventos.
+*   **Fundaciones:** Perfiles verificados que pueden recibir apoyo, gestionar eventos y mostrar su misión e impacto.
+*   **Proveedores:** Empresas o individuos que ofrecen productos solidarios en la plataforma.
+*   **Administrador:** Panel de control total para gestionar usuarios, verificaciones y métricas del sitio.
+
+### 🛒 E-commerce Solidario
+*   **Catálogo de Productos:** Listado completo con filtros por categorías y proveedores.
+*   **Carrito de Compras y Checkout:** Flujo de compra completo con gestión de órdenes.
+*   **Moneda Local:** Sistema adaptado para operar en Bolivianos (Bs).
+
+### ❤️ Funcionalidades Sociales
+*   **Sistema de Votación:** Los usuarios pueden votar por las fundaciones que desean apoyar, influyendo en metas de donación.
+*   **Eventos:** Gestión completa de eventos (creación, listado y registro de asistencia).
+*   **Transparencia:** Perfiles detallados de fundaciones con estados de verificación y actividad.
+*   **Metas Globales:** Visualización del impacto colectivo mediante metas de donación mensuales.
+
+## 🛠️ Stack Tecnológico
+*   **Backend:** PHP 8.2 / Laravel 10.
+*   **Frontend:** Blade Templates, Tailwind CSS, Alpine.js.
+*   **Base de Datos:** MySQL.
+*   **Infraestructura:** Docker & Docker Compose.
+
+---
+
+## 🐳 Despliegue con Docker (Recomendado)
+
+### Requisitos previos
+- Docker Desktop instalado y corriendo.
+- Git.
+
+### Pasos de instalación
+
+1. **Clonar el repositorio**
    ```bash
-   php artisan key:generate
+   git clone https://github.com/elingeyesdev/marketplace-productos-proveedores.git
+   cd marketplace-productos-proveedores
    ```
 
-### Conexión a PostgreSQL
-Actualiza tu `.env` con los datos del servidor:
-```
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=admin_lta
-DB_USERNAME=postgres
-DB_PASSWORD=secret
-DB_SCHEMA=public
-```
-Si usas SSL, agrega `DB_SSLMODE=require`. Luego limpia la caché de configuración:
-```bash
-php artisan config:clear
-```
+2. **Copiar variables de entorno**
+   ```bash
+   cp .env.example .env
+   ```
+   *Nota: Asegúrate de que las credenciales de base de datos en `.env` coincidan con `docker-compose.yml` (DB_HOST=db, DB_USERNAME=root, etc).*
 
-### Migraciones y seeders
-```bash
-php artisan migrate
-php artisan db:seed
-```
-Esto crea la estructura de LTA (fundaciones, proveedores, productos, carritos, órdenes) y un usuario admin demo (`admin@example.com` / `password`).
+3. **Levantar los contenedores**
+   ```bash
+   docker-compose up -d --build
+   ```
 
-### Assets y servidor
-```bash
-npm run dev    # ó npm run build para producción
-php artisan serve
-```
+4. **Instalar dependencias y configurar clave (dentro del contenedor)**
+   El `entrypoint.sh` debería manejar esto automáticamente, pero si es la primera vez, puedes ejecutar manualmente:
+   ```bash
+   docker-compose exec app composer install
+   docker-compose exec app php artisan key:generate
+   docker-compose exec app php artisan migrate --seed
+   docker-compose exec app npm install
+   docker-compose exec app npm run build
+   ```
 
-### Scripts útiles
-- `php artisan migrate:fresh --seed` reinicia el esquema completo.
-- `php artisan queue:work` procesa los jobs como `SyncLicenciasJob`.
+5. **Acceder a la aplicación**
+   - Abre tu navegador en [http://localhost:8000](http://localhost:8000).
 
-### Estructura Destacada
-- `app/Domain/Lta` dominio principal
-- `app/Http/Controllers/Admin` panel administrativo
-- `resources/views/admin` vistas y layout del panel
-- `database/migrations/*_lta_*.php` migraciones específicas de negocio
+---
 
-Para más personalización revisa los archivos en `config/admin.php` y `config/database.php`.
+## 💻 Despliegue Local (Sin Docker)
+
+### Requisitos previos
+- PHP >= 8.1
+- Composer
+- MySQL
+- Node.js & NPM
+
+### Pasos de instalación
+
+1. **Instalar dependencias de PHP**
+   ```bash
+   composer install
+   ```
+
+2. **Configurar entorno**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   *Edita el archivo `.env` con tus credenciales de base de datos local (DB_HOST=127.0.0.1).*
+
+3. **Base de Datos**
+   ```bash
+   # Asegúrate de haber creado la base de datos (ej: 'marketplace_db') en tu MySQL
+   php artisan migrate --seed
+   ```
+
+4. **Assets del Frontend**
+   ```bash
+   npm install
+   npm run build
+   ```
+
+5. **Ejecutar servidor**
+   ```bash
+   php artisan serve
+   ```
+   - La aplicación estará disponible en [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+## 📄 Licencia
+[MIT license](https://opensource.org/licenses/MIT).

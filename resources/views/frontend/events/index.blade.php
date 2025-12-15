@@ -70,7 +70,7 @@
                                 </div>
                                 
                                 <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-purple-600 shadow-sm">
-                                    {{ $event->start_date->format('d M') }}
+                                    {{ $event->start_date->translatedFormat('d M') }}
                                 </div>
 
                                 <h3 class="text-xl font-bold mb-3 group-hover:text-purple-600 transition-colors">{{ $event->name }}</h3>
@@ -83,7 +83,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                         </svg>
                                         <span class="font-medium">Inicio:</span>
-                                        <span>{{ $event->start_date->format('d/m/Y H:i') }}</span>
+                                        <span>{{ $event->start_date->translatedFormat('d/m/Y H:i') }}</span>
                                     </div>
 
                                     <!-- Fecha de finalización -->
@@ -92,7 +92,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                         </svg>
                                         <span class="font-medium">Fin:</span>
-                                        <span>{{ $event->end_date->format('d/m/Y H:i') }}</span>
+                                        <span>{{ $event->end_date->translatedFormat('d/m/Y H:i') }}</span>
                                     </div>
 
                                     <!-- Ubicación -->

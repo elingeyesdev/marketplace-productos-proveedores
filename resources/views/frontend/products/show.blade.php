@@ -26,7 +26,7 @@
                 
                 <div class="mb-6">
                     <div class="text-4xl font-bold text-orange-600 mb-2">
-                        ${{ number_format($producto->price, 2) }}
+                        Bs {{ number_format($producto->price, 2) }}
                     </div>
                     <div class="text-sm text-gray-500">
                         Stock disponible: <span class="font-medium {{ $producto->stock < 10 ? 'text-red-600' : 'text-green-600' }}">{{ $producto->stock }} unidades</span>

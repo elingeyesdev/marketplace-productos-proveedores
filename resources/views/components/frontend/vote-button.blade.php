@@ -1,6 +1,6 @@
 @props(['fundacion', 'voted' => false, 'count' => 0])
 
-<div class="flex items-center gap-2" x-data="{ 
+<div class="flex items-center gap-1 flex-shrink-0" x-data="{ 
     voted: {{ $voted ? 'true' : 'false' }}, 
     count: {{ $count }},
     loading: false,
@@ -36,11 +36,11 @@
     }
 }">
     <button @click="toggleVote()" 
-            class="group relative flex items-center justify-center p-2 rounded-full transition-all duration-300 hover:bg-red-50 focus:outline-none"
+            class="group relative flex items-center justify-center p-2 rounded-full transition-all duration-300 hover:bg-red-50 focus:outline-none flex-shrink-0"
             :class="{ 'text-red-600': voted, 'text-gray-400 hover:text-red-500': !voted }"
             :disabled="loading">
         <svg xmlns="http://www.w3.org/2000/svg" 
-             class="h-6 w-6 heart-animation transition-all duration-300" 
+             class="h-5 w-5 heart-animation transition-all duration-300" 
              :class="{ 'fill-current': voted, 'stroke-current fill-none': !voted }"
              viewBox="0 0 24 24" 
              stroke-width="2" 
@@ -51,5 +51,6 @@
         <!-- Pulse effect on click -->
         <span class="absolute inset-0 rounded-full bg-red-400 opacity-0 group-active:animate-ping" x-show="!loading"></span>
     </button>
-    <span class="text-sm font-medium text-gray-600" x-text="count"></span>
+    <span class="text-sm font-medium text-gray-600 whitespace-nowrap" x-text="count"></span>
 </div>
+
